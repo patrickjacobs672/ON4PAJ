@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amateur Radio - Draadloze Communicatie & Techniek</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        shack: {
+                            950: '#070b14',
+                            900: '#0d1322',
+                            800: '#161f33',
+                            700: '#212e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-shack-950 text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigatiebalk -->
+    <nav class="sticky top-0 z-50 bg-shack-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:shadow-sky-500/40 transition-all">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-white">AMATEUR <span class="text-sky-400">RADIO</span></span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">73 DE SHACK</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#over" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-shack-800 transition-colors">Over Amateurradio</a>
+                    <a href="#bandplan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-shack-800 transition-colors">Bandplan & Frequenties</a>
+                    <a href="#satellieten" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-shack-800 transition-colors">Satellieten & DIY Antennes</a>
+                    <a href="#morse" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-shack-800 transition-colors">Morse Code Tool</a>
+                    <a href="#qcodes" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-shack-800 transition-colors">Q-Codes & Roepnamen</a>
+                </div>
+
+                <!-- Mobiele Menu Knop -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Menu openen" class="p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-shack-800 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobiel Uitklapmenu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-shack-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#over" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-shack-800">Over Amateurradio</a>
+            <a href="#bandplan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-shack-800">Bandplan & Frequenties</a>
+            <a href="#satellieten" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-shack-800">Satellieten & DIY Antennes</a>
+            <a href="#morse" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-shack-800">Morse Code Tool</a>
+            <a href="#qcodes" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-shack-800">Q-Codes & Roepnamen</a>
+        </div>
+    </nav>
+
+    <!-- Hero Sectie -->
+    <header class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-shack-900 via-shack-950 to-shack-950">
+        <!-- Subtiele achtergrond grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Linker kolom: Titel & Intro -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                        <span>CQ CQ CQ • WERELDWIJDE FREQUENTIE ACTIEF</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+                        Amateur <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-amber-400">Radio</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                        Ontdek de fascinerende wereld van draadloze communicatie, experimentele elektronica, satellietontvangst en wereldwijde radioverbindingen — volledig onafhankelijk van het internet.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#bandplan" class="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-shack-950 font-semibold transition-all shadow-lg shadow-sky-500/20 flex items-center gap-2">
+                            <span>Verken Bandplan</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+                        <a href="#morse" class="px-6 py-3.5 rounded-xl bg-shack-800 hover:bg-shack-700 text-white font-medium border border-slate-700 transition-all flex items-center gap-2">
+                            <span>Start Morse Tool</span>
+                            <span class="font-mono text-amber-400 text-xs">••• --- •••</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechter kolom: Interactieve Live Bandcondities & Zonneactiviteit Dashboard -->
+                <div class="lg:col-span-5">
+                    <div class="bg-shack-900/90 border border-slate-700/80 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <h2 class="font-mono text-sm font-semibold text-white tracking-wider uppercase">Live Propagatie & Solar Monitor</h2>
+                            </div>
+                            <button id="refresh-solar-btn" class="text-xs font-mono px-2.5 py-1.5 rounded-lg bg-shack-800 hover:bg-shack-700 text-sky-400 border border-slate-700 transition-colors" title="Simuleer nieuwe zonne-update">
+                                ↻ Update
+                            </button>
+                        </div>
+
+                        <!-- Solar Metrics -->
+                        <div class="grid grid-cols-3 gap-3 mb-5">
+                            <div class="bg-shack-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                                <div class="text-xs text-slate-400 font-mono">SFI (Flux)</div>
+                                <div id="solar-sfi" class="text-xl font-bold font-mono text-amber-400 mt-1">168</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">Hoog</div>
+                            </div>
+                            <div class="bg-shack-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                                <div class="text-xs text-slate-400 font-mono">K-Index</div>
+                                <div id="solar-k" class="text-xl font-bold font-mono text-sky-400 mt-1">2</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Rustig veld</div>
+                            </div>
+                            <div class="bg-shack-950/80 border border-slate-800 rounded-xl p-3 text-center">
+                                <div class="text-xs text-slate-400 font-mono">A-Index</div>
+                                <div id="solar-a" class="text-xl font-bold font-mono text-emerald-400 mt-1">9</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Stabiel</div>
+                            </div>
+                        </div>
+
+                        <!-- Band Condities Tabel -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Huidige Bandcondities (Dag / Nacht)</div>
+                            
+                            <div class="flex items-center justify-between bg-shack-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                                <span class="font-mono text-sm text-white">80m – 40m <span class="text-xs text-slate-400">(3.5 - 7 MHz)</span></span>
+                                <span id="cond-low" class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">GOED (Regionaal/EU)</span>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-shack-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                                <span class="font-mono text-sm text-white">20m – 17m <span class="text-xs text-slate-400">(14 - 18 MHz)</span></span>
+                                <span id="cond-mid" class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">UITSTEKEND (DX)</span>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-shack-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                                <span class="font-mono text-sm text-white">15m – 10m <span class="text-xs text-slate-400">(21 - 28 MHz)</span></span>
+                                <span id="cond-high" class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">OPEN (Wereldwijd)</span>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-shack-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                                <span class="font-mono text-sm text-white">2m / 70cm <span class="text-xs text-slate-400">(VHF / UHF)</span></span>
+                                <span id="cond-vhf" class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-sky-500/15 text-sky-400 border border-sky-500/30">NORMAAL / SAT</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>UTC Tijd: <span id="utc-clock" class="text-slate-200">--:--:--</span></span>
+                            <span class="text-amber-400/90">Simulatie Live Data</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sectie 1: Over Amateurradio -->
+    <section id="over" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="max-w-3xl mb-12">
+            <span class="text-sky-400 font-mono text-sm uppercase tracking-wider">01 // Introductie</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Wat is Amateurradio?</h2>
+            <p class="text-slate-300 mt-4 text-lg leading-relaxed">
+                Amateurradio (ook wel <em>ham radio</em> genoemd) is een wereldwijde technische hobby en dienst waarbij gelicenseerde radioamateurs radiogolven gebruiken voor niet-commerciële communicatie, zelfbouw, experimenten en noodcommunicatie.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Kaart 1 -->
+            <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Wereldwijde Verbindingen (DX)</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Door radiogolven te weerkaatsen tegen de ionosfeer (HF-banden) kun je met een simpele draadantenne en weinig vermogen spreken met stations aan de andere kant van de wereld, zonder tussenkomst van satellieten of kabels.
+                </p>
+            </div>
+
+            <!-- Kaart 2 -->
+            <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Zelfbouw & Elektronica</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Van het solderen van een eigen QRP-transceiver tot het ontwerpen van resonante antennes, SDR-ontvangers (Software Defined Radio) en digitale datamodes zoals FT8, APRS en LoRa.
+                </p>
+            </div>
+
+            <!-- Kaart 3 -->
+            <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6 hover:border-emerald-500/40 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Noodcommunicatie (EmComm)</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Wanneer reguliere netwerken uitvallen bij stormen of rampen, vormen radioamateurs (zoals DARES in Nederland en B-EARS in België) een betrouwbaar vangnet op accustroom.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectie 2: Interactieve Frequentie- & Bandplan-verkenner -->
+    <section id="bandplan" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="text-sky-400 font-mono text-sm uppercase tracking-wider">02 // Spectrum & Propagatie</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Bandplan & Frequenties Verkenner</h2>
+                <p class="text-slate-300 mt-3 max-w-2xl">
+                    Filter door het radiospectrum en ontdek hoe golflengte, frequentie en atmosferische propagatie bepalen hoe ver jouw signaal reikt.
+                </p>
+            </div>
+
+            <!-- Filter knoppen -->
+            <div class="flex flex-wrap gap-2" id="band-filters">
+                <button data-filter="ALL" class="band-filter-btn active px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-sky-500 text-shack-950 transition-all">Alle Banden</button>
+                <button data-filter="HF" class="band-filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-shack-800 text-slate-300 hover:bg-shack-700 border border-slate-700 transition-all">HF (Korte Golf)</button>
+                <button data-filter="VHF" class="band-filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-shack-800 text-slate-300 hover:bg-shack-700 border border-slate-700 transition-all">VHF (2m)</button>
+                <button data-filter="UHF" class="band-filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-shack-800 text-slate-300 hover:bg-shack-700 border border-slate-700 transition-all">UHF / 70cm / 433 MHz</button>
+            </div>
+        </div>
+
+        <!-- Band Kaarten Grid -->
+        <div id="band-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <!-- Wordt gevuld via JS -->
+        </div>
+
+        <!-- Propagatie Uitleg Balk -->
+        <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <span class="text-amber-400">⚡</span> Hoe reizen radiogolven? (Propagatie in het kort)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-shack-950/60 p-4 rounded-xl border border-slate-800/80">
+                    <div class="font-mono text-sky-400 font-semibold mb-1">1. Ruimtegolf (Skywave / Ionosfeer)</div>
+                    <p class="text-slate-400 leading-relaxed">Op HF-banden (3 – 30 MHz) kaatsen radiogolven tussen de aarde en de geladen lagen in de ionosfeer (F-laag). Zo bereik je afstanden van 2.000 tot 20.000 km.</p>
+                </div>
+                <div class="bg-shack-950/60 p-4 rounded-xl border border-slate-800/80">
+                    <div class="font-mono text-amber-400 font-semibold mb-1">2. Zichtlijn (Line-of-Sight)</div>
+                    <p class="text-slate-400 leading-relaxed">Op VHF (2m) en UHF (70cm) gaan golven dwars door de ionosfeer de ruimte in. Ideaal voor lokale repeaters, portofoons en communicatie met satellieten.</p>
+                </div>
+                <div class="bg-shack-950/60 p-4 rounded-xl border border-slate-800/80">
+                    <div class="font-mono text-emerald-400 font-semibold mb-1">3. Troposferische Ducting & Sporadische-E</div>
+                    <p class="text-slate-400 leading-relaxed">Bij temperatuurinversies of hoge zonneactiviteit kunnen VHF/UHF-signalen plotseling honderden tot duizenden kilometers ver dragen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectie 3: Satellieten & DIY Antennes + Interactieve SWR & Dipool Calculator -->
+    <section id="satellieten" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="max-w-3xl mb-12">
+            <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">03 // Ruimtevaart & Zelfbouw</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Satellietontvangst & DIY Antennes</h2>
+            <p class="text-slate-300 mt-3 text-lg">
+                Je hebt geen enorme schotel nodig om signalen uit de ruimte te ontvangen. Met een zelfgebouwde antenne van enkele euro's ontvang je weerbeelden en telemetrie.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Linker kant: Satellieten & Antenne Gids (7 kolommen) -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Satelliet Card -->
+                <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xl font-semibold text-white">🛰️ Satellieten Ontvangen (TinyGS, NOAA & ISS)</h3>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">137 MHz & 433 MHz</span>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                        <div class="p-4 rounded-xl bg-shack-950/70 border border-slate-800">
+                            <h4 class="font-semibold text-amber-400 font-mono mb-1">TinyGS & LoRa CubeSats (433 – 437 MHz)</h4>
+                            <p class="text-slate-400">TinyGS is een open-source wereldwijd netwerk van grondstations. Met een kleine ESP32 LoRa-module en een simpele antenne vang je telemetrie op van tientallen nanosatellieten die op 500 km hoogte overvliegen.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-shack-950/70 border border-slate-800">
+                            <h4 class="font-semibold text-sky-400 font-mono mb-1">Weersatellieten (NOAA / Meteor-M op 137 MHz)</h4>
+                            <p class="text-slate-400">Met een RTL-SDR USB-stick en een V-dipool antenne decodeer je live wolkendek-foto's rechtstreeks terwijl een weersatelliet boven Nederland en België passeert.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Antenne Ontwerpen & SWR Uitleg -->
+                <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">📡 Zelfbouw Antennes & SWR</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                        <div class="p-4 rounded-xl bg-shack-950/70 border border-slate-800">
+                            <div class="font-mono text-sky-400 font-bold mb-1">Halve-Golf Dipool</div>
+                            <p class="text-xs text-slate-400 leading-relaxed">De klassieker: twee gelijke geleiders van elk ¼ golflengte (λ/4) in tegengestelde richting. Eenvoudig te maken van koperdraad of aluminium buis.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-shack-950/70 border border-slate-800">
+                            <div class="font-mono text-amber-400 font-bold mb-1">V-Dipool (120° hoek)</div>
+                            <p class="text-xs text-slate-400 leading-relaxed">Door de twee benen van een dipool in een horizontale V-vorm van 120° te plaatsen, ontstaat een ideaal stralingspatroon voor bovenover vliegende satellieten.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 text-sm text-slate-300">
+                        <strong class="text-amber-400">Wat is SWR (Standing Wave Ratio)?</strong><br>
+                        De staandegolfverhouding geeft aan hoe goed je antenne is afgestemd op je zender (meestal 50 Ohm). Een SWR van <strong>1.0 : 1</strong> is ideaal; onder de <strong>1.5 : 1</strong> is uitstekend. Bij een te hoge SWR (&gt; 3.0) kaatst te veel vermogen terug naar je zender.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rechter kant: Interactieve Antenne & SWR Calculator (5 kolommen) -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Dipool Lengte Calculator -->
+                <div class="bg-shack-900 border border-slate-700/80 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-mono text-base font-bold text-white">📐 DIY Dipool Calculator</h3>
+                        <span class="text-xs font-mono text-sky-400">λ / 2 Formule</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="calc-freq" class="block text-xs font-mono text-slate-400 mb-1.5">Gewenste Frequentie (MHz)</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="calc-freq" value="145.000" step="0.1" min="1" max="3000" class="w-full bg-shack-950 border border-slate-700 rounded-xl px-4 py-2.5 font-mono text-white focus:outline-none focus:border-sky-500">
+                            </div>
+                            <!-- Snelle presets -->
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" class="freq-preset px-2.5 py-1 text-xs font-mono rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-f="7.100">40m (7.1)</button>
+                                <button type="button" class="freq-preset px-2.5 py-1 text-xs font-mono rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-f="14.200">20m (14.2)</button>
+                                <button type="button" class="freq-preset px-2.5 py-1 text-xs font-mono rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-f="137.500">NOAA (137.5)</button>
+                                <button type="button" class="freq-preset px-2.5 py-1 text-xs font-mono rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-f="145.500">2m (145.5)</button>
+                                <button type="button" class="freq-preset px-2.5 py-1 text-xs font-mono rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-f="433.775">TinyGS (433.775)</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-shack-950 border border-slate-800 rounded-xl p-4 grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">Totale lengte (λ/2)</div>
+                                <div id="dipole-total" class="text-xl font-bold font-mono text-sky-400 mt-1">0.983 m</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">Per been (λ/4)</div>
+                                <div id="dipole-leg" class="text-xl font-bold font-mono text-amber-400 mt-1">49.1 cm</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400">Inclusief verkortingsfactor (0.95) voor standaard koperdraad/aluminium. Knip 2% langer en trim op minimale SWR.</p>
+                    </div>
+                </div>
+
+                <!-- Interactieve SWR Calculator -->
+                <div class="bg-shack-900 border border-slate-700/80 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-mono text-base font-bold text-white">📊 Interactieve SWR Meter</h3>
+                        <span class="text-xs font-mono text-amber-400">VSWR Berekening</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-400">Uitgaand Vermogen (Forward):</span>
+                                <span id="fwd-val" class="text-white font-bold">50 W</span>
+                            </div>
+                            <input type="range" id="fwd-slider" min="5" max="100" value="50" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-slate-400">Gereflecteerd Vermogen (Reflected):</span>
+                                <span id="ref-val" class="text-amber-400 font-bold">2 W</span>
+                            </div>
+                            <input type="range" id="ref-slider" min="0" max="45" value="2" class="w-full accent-amber-500 cursor-pointer">
+                        </div>
+
+                        <!-- Resultaat Box -->
+                        <div class="bg-shack-950 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono text-slate-400">Berekende SWR:</span>
+                                <span id="swr-result" class="text-2xl font-bold font-mono text-emerald-400">1.50 : 1</span>
+                            </div>
+                            <!-- Visuele Meter Balk -->
+                            <div class="w-full h-3 bg-shack-800 rounded-full overflow-hidden mb-2">
+                                <div id="swr-bar" class="h-full bg-emerald-400 transition-all duration-200" style="width: 25%;"></div>
+                            </div>
+                            <div class="flex justify-between text-xs font-mono">
+                                <span id="swr-status" class="text-emerald-400">Uitstekende afstemming!</span>
+                                <span id="swr-efficiency" class="text-slate-400">Rendement: 96.0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectie 4: Interactieve Morse Code Vertaler & Audio/Licht Tool -->
+    <section id="morse" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="max-w-3xl mb-10">
+            <span class="text-sky-400 font-mono text-sm uppercase tracking-wider">04 // CW (Continuous Wave)</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Interactieve Morse Code Vertaler</h2>
+            <p class="text-slate-300 mt-3 text-lg">
+                Vertaal tekst direct naar Morse-code of andersom. Gebruik de ingebouwde oscillator om het bericht te beluisteren met echte CW-tonen en visueel signaallicht.
+            </p>
+        </div>
+
+        <div class="bg-shack-900 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <!-- Bovenste balk: Visuele Lamp & Audio Instellingen -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-6 border-b border-slate-800">
+                <!-- Visuele Signaallamp -->
+                <div class="flex items-center gap-4">
+                    <div id="morse-lamp" class="w-14 h-14 rounded-2xl bg-shack-950 border-2 border-slate-700 flex items-center justify-center transition-all duration-75 shadow-inner">
+                        <div id="morse-lamp-core" class="w-6 h-6 rounded-full bg-slate-800 transition-all duration-75"></div>
+                    </div>
+                    <div>
+                        <div class="font-mono text-sm font-bold text-white">CW Signaal Indicator</div>
+                        <div id="morse-current-char" class="font-mono text-xs text-slate-400 mt-0.5">Klaar om te zenden...</div>
+                    </div>
+                </div>
+
+                <!-- Audio & Snelheid Controls -->
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <div>
+                        <label for="morse-wpm" class="block text-xs font-mono text-slate-400 mb-1">Snelheid: <span id="wpm-display" class="text-sky-400 font-bold">18 WPM</span></label>
+                        <input type="range" id="morse-wpm" min="8" max="30" value="18" class="w-32 sm:w-36 accent-sky-500 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label for="morse-freq" class="block text-xs font-mono text-slate-400 mb-1">Toonhoogte: <span id="freq-display" class="text-amber-400 font-bold">650 Hz</span></label>
+                        <input type="range" id="morse-freq" min="400" max="900" step="25" value="650" class="w-32 sm:w-36 accent-amber-500 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoer & Uitvoer Velden -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tekst Kant -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="plain-text-input" class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Tekst (Nederlands / Roepnaam)</label>
+                        <div class="flex gap-1.5">
+                            <button type="button" class="morse-preset text-xs font-mono px-2 py-1 rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-text="CQ CQ DE PA3HAM K">CQ Oproep</button>
+                            <button type="button" class="morse-preset text-xs font-mono px-2 py-1 rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-text="SOS">SOS</button>
+                            <button type="button" class="morse-preset text-xs font-mono px-2 py-1 rounded bg-shack-800 hover:bg-shack-700 text-slate-300" data-text="73 DE ON4XYZ">73 Groet</button>
+                        </div>
+                    </div>
+                    <textarea id="plain-text-input" rows="4" placeholder="Typ hier tekst om te vertalen naar Morse..." class="w-full bg-shack-950 border border-slate-700 rounded-xl p-4 font-mono text-base text-white focus:outline-none focus:border-sky-500 resize-none">CQ DE PE1ABC 73</textarea>
+                </div>
+
+                <!-- Morse Kant -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="morse-code-input" class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Morse Code (. en - , / voor spatie)</label>
+                        <button type="button" id="copy-morse-btn" class="text-xs font-mono px-2.5 py-1 rounded bg-shack-800 hover:bg-shack-700 text-slate-300 transition-colors">Kopieer Morse</button>
+                    </div>
+                    <textarea id="morse-code-input" rows="4" placeholder="Typ hier . en - om terug te vertalen naar tekst..." class="w-full bg-shack-950 border border-slate-700 rounded-xl p-4 font-mono text-base text-amber-300 tracking-wider focus:outline-none focus:border-amber-500 resize-none">-.-. --.- / -.. . / .--. . .---- .- -... -.-. / --... ...--</textarea>
+                </div>
+            </div>
+
+            <!-- Actie Knoppen -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-6 border-t border-slate-800">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="play-morse-btn" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-shack-950 font-bold font-mono text-sm transition-all shadow-lg shadow-amber-500/20 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                        <span>Speel Morse Audio & Licht</span>
+                    </button>
+
+                    <button id="stop-morse-btn" class="px-5 py-3 rounded-xl bg-shack-800 hover:bg-rose-500/20 hover:text-rose-400 hover:border-rose-500/40 text-slate-300 font-mono text-sm border border-slate-700 transition-all">
+                        ■ Stop
+                    </button>
+
+                    <!-- Handmatige CW Sleutel (Morse Key) -->
+                    <button id="cw-key-btn" class="px-5 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 font-mono text-sm select-none active:scale-95 transition-all">
+                        ⚡ Handmatige Seinsleutel (Houd ingedrukt)
+                    </button>
+                </div>
+
+                <button id="clear-morse-btn" class="text-xs font-mono text-slate-400 hover:text-white px-3 py-2">Wissen</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectie 5: Doorzoekbare Q-Codes & NAVO-spellingsalfabet -->
+    <section id="qcodes" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+            <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">05 // Protocol & Taal</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Q-Codes, Roepnamen & NAVO-Alfabet</h2>
+            <p class="text-slate-300 mt-3 text-lg">
+                Internationale afkortingen zorgen ervoor dat radioamateurs over de hele wereld elkaar moeiteloos begrijpen, zelfs bij zwakke signalen of taalbarrières.
+            </p>
+        </div>
+
+        <!-- Tabs + Zoekbalk -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div class="inline-flex rounded-xl bg-shack-900 p-1.5 border border-slate-800">
+                <button id="tab-qcodes" class="q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-sky-500 text-shack-950 transition-all">Q-Codes Gids</button>
+                <button id="tab-phonetic" class="q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">NAVO-Spellingsalfabet</button>
+                <button id="tab-callsigns" class="q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">Roepnamen (Prefixen)</button>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+                <input type="text" id="reference-search" placeholder="Zoek op code of betekenis..." class="w-full bg-shack-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-500">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+        </div>
+
+        <!-- Panel 1: Q-Codes -->
+        <div id="panel-qcodes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Gevuld via JS -->
+        </div>
+
+        <!-- Panel 2: NAVO Alfabet -->
+        <div id="panel-phonetic" class="hidden grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            <!-- Gevuld via JS -->
+        </div>
+
+        <!-- Panel 3: Roepnamen Uitleg -->
+        <div id="panel-callsigns" class="hidden space-y-6">
+            <div class="bg-shack-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-semibold text-white mb-3">Hoe werkt een roepnaam (Callsign)?</h3>
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    Elke gelicenseerde radioamateur ontvangt een unieke wereldwijde roepnaam. Deze bestaat uit een <strong>landprefix</strong>, een <strong>cijfer</strong> (dat vaak het licentieniveau of de regio aangeeft) en een uniek <strong>achtervoegsel (suffix)</strong> van 1 tot 3 letters.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-sm">
+                    <div class="bg-shack-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-amber-400 font-bold text-lg">PA – PI</div>
+                        <div class="text-white font-semibold mt-1">Nederland 🇳🇱</div>
+                        <div class="text-xs text-slate-400 mt-1">Bijv. PA3ABC (Full) of PD2XYZ (Novice).</div>
+                    </div>
+                    <div class="bg-shack-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-amber-400 font-bold text-lg">ON – OT</div>
+                        <div class="text-white font-semibold mt-1">België 🇧🇪</div>
+                        <div class="text-xs text-slate-400 mt-1">Bijv. ON4ABC (HAREC), ON2 (Basis), ON3.</div>
+                    </div>
+                    <div class="bg-shack-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-sky-400 font-bold text-lg">DA – DR</div>
+                        <div class="text-white font-semibold mt-1">Duitsland 🇩🇪</div>
+                        <div class="text-xs text-slate-400 mt-1">Bijv. DL1ABC of DO4XYZ.</div>
+                    </div>
+                    <div class="bg-shack-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-sky-400 font-bold text-lg">G / M / 2E</div>
+                        <div class="text-white font-semibold mt-1">Verenigd Koninkrijk 🇬🇧</div>
+                        <div class="text-xs text-slate-400 mt-1">Bijv. G0ABC, M0XYZ of 2E0DEF.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-shack-900 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400 font-mono font-bold text-sm">
+                        73
+                    </div>
+                    <div>
+                        <div class="font-bold text-white">AMATEUR RADIO</div>
+                        <div class="text-xs text-slate-400">Experimentele radiotechniek, satellieten & wereldwijde communicatie</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <a href="#over" class="hover:text-sky-400 transition-colors">Over</a>
+                    <a href="#bandplan" class="hover:text-sky-400 transition-colors">Bandplan</a>
+                    <a href="#satellieten" class="hover:text-sky-400 transition-colors">Satellieten & Antennes</a>
+                    <a href="#morse" class="hover:text-sky-400 transition-colors">Morse Tool</a>
+                    <a href="#qcodes" class="hover:text-sky-400 transition-colors">Q-Codes</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-mono gap-2">
+                <span>73 & Goede DX! • Alle tools werken lokaal in je browser.</span>
+                <span>IARU Regio 1 Referentie</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notificatie -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-shack-800 border border-sky-500/40 text-white px-4 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span id="toast-msg">Gekopieerd!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA: BANDPLAN, Q-CODES & NAVO ALFABET
+        // ==========================================
+        const bandData = [
+            {
+                band: "80 meter",
+                cat: "HF",
+                freq: "3.500 – 3.800 MHz",
+                modes: "CW, SSB, FT8, JS8Call",
+                propagation: "NVIS (regionaal overdag) en Europese DX in de avond en nacht.",
+                badgeColor: "sky"
+            },
+            {
+                band: "40 meter",
+                cat: "HF",
+                freq: "7.000 – 7.200 MHz",
+                modes: "SSB, CW, FT8, Noodnetten",
+                propagation: "Het werkpaard van HF: overdag heel Europa, 's nachts intercontinentaal.",
+                badgeColor: "sky"
+            },
+            {
+                band: "20 meter",
+                cat: "HF",
+                freq: "14.000 – 14.350 MHz",
+                modes: "SSB, CW, FT8, SSTV",
+                propagation: "Dé koningsband voor wereldwijde verbindingen (DX) gedurende de dag.",
+                badgeColor: "sky"
+            },
+            {
+                band: "10 meter",
+                cat: "HF",
+                freq: "28.000 – 29.700 MHz",
+                modes: "SSB, FM, CW, FT8, Bakens",
+                propagation: "Bij hoge zonneactiviteit wereldwijd bereik met zeer weinig vermogen.",
+                badgeColor: "sky"
+            },
+            {
+                band: "2 meter (VHF)",
+                cat: "VHF",
+                freq: "144.000 – 146.000 MHz",
+                modes: "FM, SSB, APRS (144.800), ISS",
+                propagation: "Zichtlijn via lokale repeaters, mobiel verkeer en contact met het ISS.",
+                badgeColor: "amber"
+            },
+            {
+                band: "70 cm & 433 MHz",
+                cat: "UHF",
+                freq: "430.000 – 440.000 MHz",
+                modes: "FM, DMR/D-STAR, TinyGS LoRa, Satellieten",
+                propagation: "Ideaal voor digitale repeaters, CubeSat-telemetrie (433-437 MHz) en ISM-experimenten.",
+                badgeColor: "emerald"
+            }
+        ];
+
+        const qCodesData = [
+            { code: "QTH", meaning: "Mijn locatie / woonplaats is...", example: "Mijn QTH is Utrecht." },
+            { code: "QSL", meaning: "Ik bevestig ontvangst / bevestigingskaart", example: "QSL, ik heb je roepnaam genoteerd." },
+            { code: "QRM", meaning: "Storing door andere zenders / signalen", example: "Ik heb veel QRM op deze frequentie." },
+            { code: "QRN", meaning: "Natuurlijke storing (onweer, statische ruis)", example: "Hoge QRN door onweer in de buurt." },
+            { code: "QRZ", meaning: "Wie roept mij aan?", example: "QRZ? Hier is PA3HAM." },
+            { code: "QSO", meaning: "Een radioverbinding / gesprek", example: "Bedankt voor het leuke QSO!" },
+            { code: "QRP", meaning: "Zenden met laag vermogen (≤ 5W)", example: "Ik werk vandaag QRP op een accu." },
+            { code: "QSY", meaning: "Van frequentie veranderen", example: "Zullen we QSY gaan naar 145.525 MHz?" },
+            { code: "QRT", meaning: "Ik stop met zenden / sluit het station", example: "Ik ga nu QRT, tot de volgende keer!" },
+            { code: "QRV", meaning: "Ik ben gereed / luisterend op de frequentie", example: "Ik ben QRV op 2 meter." },
+            { code: "QSB", meaning: "Je signaalsterkte schommelt (fading)", example: "Je hebt wat QSB, maar nog goed leesbaar." },
+            { code: "73", meaning: "Vriendelijke groeten (traditionele afsluiter)", example: "73 en goede DX!" }
+        ];
+
+        const natoAlphabet = [
+            { letter: "A", word: "Alfa" }, { letter: "B", word: "Bravo" }, { letter: "C", word: "Charlie" },
+            { letter: "D", word: "Delta" }, { letter: "E", word: "Echo" }, { letter: "F", word: "Foxtrot" },
+            { letter: "G", word: "Golf" }, { letter: "H", word: "Hotel" }, { letter: "I", word: "India" },
+            { letter: "J", word: "Juliett" }, { letter: "K", word: "Kilo" }, { letter: "L", word: "Lima" },
+            { letter: "M", word: "Mike" }, { letter: "N", word: "November" }, { letter: "O", word: "Oscar" },
+            { letter: "P", word: "Papa" }, { letter: "Q", word: "Quebec" }, { letter: "R", word: "Romeo" },
+            { letter: "S", word: "Sierra" }, { letter: "T", word: "Tango" }, { letter: "U", word: "Uniform" },
+            { letter: "V", word: "Victor" }, { letter: "W", word: "Whiskey" }, { letter: "X", word: "X-ray" },
+            { letter: "Y", word: "Yankee" }, { letter: "Z", word: "Zulu" }
+        ];
+
+        const morseDictionary = {
+            'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+            'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+            'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+            'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+            'Y': '-.--', 'Z': '--..',
+            '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+            '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+            '.': '.-.-.-', ',': '--..--', '?': '..--..', '/': '-..-.', '-': '-....-',
+            '=': '-...-', '+': '.-.-.'
+        };
+
+        const reverseMorseDictionary = Object.fromEntries(
+            Object.entries(morseDictionary).map(([k, v]) => [v, k])
+        );
+
+        // ==========================================
+        // 2. NAVIGATIE & UTC KLOK & SOLAR SIMULATOR
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function updateUtcClock() {
+            const now = new Date();
+            const utcString = now.toISOString().substring(11, 19) + ' UTC';
+            document.getElementById('utc-clock').textContent = utcString;
+        }
+        setInterval(updateUtcClock, 1000);
+        updateUtcClock();
+
+        // Live Solar & Band Conditie Simulator
+        document.getElementById('refresh-solar-btn').addEventListener('click', () => {
+            const sfi = Math.floor(Math.random() * (195 - 125 + 1)) + 125;
+            const k = Math.floor(Math.random() * 5);
+            const a = Math.floor(Math.random() * 18) + 4;
+
+            document.getElementById('solar-sfi').textContent = sfi;
+            document.getElementById('solar-k').textContent = k;
+            document.getElementById('solar-a').textContent = a;
+
+            const condHigh = document.getElementById('cond-high');
+            const condMid = document.getElementById('cond-mid');
+
+            if (k >= 4) {
+                condMid.textContent = "MATIG (Geomagnetisch)";
+                condMid.className = "px-2.5 py-0.5 rounded-md text-xs font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30";
+            } else {
+                condMid.textContent = "UITSTEKEND (DX)";
+                condMid.className = "px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+            }
+
+            if (sfi > 160 && k <= 3) {
+                condHigh.textContent = "OPEN (Wereldwijd)";
+                condHigh.className = "px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+            } else {
+                condHigh.textContent = "WISSELEND (Daglicht)";
+                condHigh.className = "px-2.5 py-0.5 rounded-md text-xs font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30";
+            }
+
+            showToast('Zonneflux & bandcondities bijgewerkt');
+        });
+
+        // ==========================================
+        // 3. BANDPLAN VERKENNER
+        // ==========================================
+        const bandGrid = document.getElementById('band-grid');
+
+        function renderBands(filter = 'ALL') {
+            bandGrid.innerHTML = '';
+            const filtered = filter === 'ALL' ? bandData : bandData.filter(b => b.cat === filter);
+
+            filtered.forEach(item => {
+                const colorMap = {
+                    sky: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+                    amber: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+                    emerald: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                };
+                const badgeStyle = colorMap[item.badgeColor] || colorMap.sky;
+
+                const card = document.createElement('div');
+                card.className = 'bg-shack-900 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-bold text-white">${item.band}</h3>
+                            <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-semibold border ${badgeStyle}">${item.cat}</span>
+                        </div>
+                        <div class="font-mono text-sm text-sky-300 bg-shack-950 px-3 py-2 rounded-lg border border-slate-800/80 mb-4">
+                            ${item.freq}
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">${item.propagation}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-400">
+                        <span class="text-slate-500">Modes:</span> <span class="text-slate-200">${item.modes}</span>
+                    </div>
+                `;
+                bandGrid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.band-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.band-filter-btn').forEach(b => {
+                    b.className = 'band-filter-btn px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-shack-800 text-slate-300 hover:bg-shack-700 border border-slate-700 transition-all';
+                });
+                btn.className = 'band-filter-btn active px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-sky-500 text-shack-950 transition-all';
+                renderBands(btn.dataset.filter);
+            });
+        });
+
+        renderBands('ALL');
+
+        // ==========================================
+        // 4. DIY DIPOOL & SWR CALCULATOR
+        // ==========================================
+        const calcFreqInput = document.getElementById('calc-freq');
+        const dipoleTotalEl = document.getElementById('dipole-total');
+        const dipoleLegEl = document.getElementById('dipole-leg');
+
+        function calculateDipole() {
+            const freq = parseFloat(calcFreqInput.value);
+            if (!freq || freq <= 0) {
+                dipoleTotalEl.textContent = '--';
+                dipoleLegEl.textContent = '--';
+                return;
+            }
+            // Formule halve-golf dipool met verkortingsfactor: 142.5 / f(MHz)
+            const totalMeters = 142.5 / freq;
+            const legMeters = totalMeters / 2;
+
+            if (totalMeters >= 1) {
+                dipoleTotalEl.textContent = totalMeters.toFixed(2) + ' m';
+                dipoleLegEl.textContent = legMeters.toFixed(2) + ' m';
+            } else {
+                dipoleTotalEl.textContent = (totalMeters * 100).toFixed(1) + ' cm';
+                dipoleLegEl.textContent = (legMeters * 100).toFixed(1) + ' cm';
+            }
+        }
+
+        calcFreqInput.addEventListener('input', calculateDipole);
+        document.querySelectorAll('.freq-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                calcFreqInput.value = btn.dataset.f;
+                calculateDipole();
+            });
+        });
+        calculateDipole();
+
+        // SWR Calculator
+        const fwdSlider = document.getElementById('fwd-slider');
+        const refSlider = document.getElementById('ref-slider');
+        const fwdVal = document.getElementById('fwd-val');
+        const refVal = document.getElementById('ref-val');
+        const swrResult = document.getElementById('swr-result');
+        const swrBar = document.getElementById('swr-bar');
+        const swrStatus = document.getElementById('swr-status');
+        const swrEfficiency = document.getElementById('swr-efficiency');
+
+        function updateSwr() {
+            let fwd = parseFloat(fwdSlider.value);
+            let ref = parseFloat(refSlider.value);
+
+            if (ref >= fwd) {
+                ref = fwd - 1;
+                refSlider.value = ref;
+            }
+
+            fwdVal.textContent = fwd + ' W';
+            refVal.textContent = ref + ' W';
+
+            const ratio = Math.sqrt(ref / fwd);
+            const swr = (1 + ratio) / (1 - ratio);
+            const efficiency = ((fwd - ref) / fwd) * 100;
+
+            swrResult.textContent = swr.toFixed(2) + ' : 1';
+            swrEfficiency.textContent = 'Rendement: ' + efficiency.toFixed(1) + '%';
+
+            // Balk percentage (schaal 1.0 tot 5.0)
+            const pct = Math.min(100, Math.max(5, ((swr - 1) / 4) * 100));
+            swrBar.style.width = pct + '%';
+
+            if (swr <= 1.5) {
+                swrResult.className = 'text-2xl font-bold font-mono text-emerald-400';
+                swrBar.className = 'h-full bg-emerald-400 transition-all duration-200';
+                swrStatus.className = 'text-emerald-400';
+                swrStatus.textContent = 'Uitstekende afstemming!';
+            } else if (swr <= 2.5) {
+                swrResult.className = 'text-2xl font-bold font-mono text-amber-400';
+                swrBar.className = 'h-full bg-amber-400 transition-all duration-200';
+                swrStatus.className = 'text-amber-400';
+                swrStatus.textContent = 'Acceptabel (tuner aanbevolen)';
+            } else {
+                swrResult.className = 'text-2xl font-bold font-mono text-rose-400';
+                swrBar.className = 'h-full bg-rose-500 transition-all duration-200';
+                swrStatus.className = 'text-rose-400';
+                swrStatus.textContent = 'Waarschuwing: Te hoge SWR!';
+            }
+        }
+
+        fwdSlider.addEventListener('input', updateSwr);
+        refSlider.addEventListener('input', updateSwr);
+        updateSwr();
+
+        // ==========================================
+        // 5. MORSE CODE VERTALER & WEB AUDIO API
+        // ==========================================
+        const plainInput = document.getElementById('plain-text-input');
+        const morseInput = document.getElementById('morse-code-input');
+        const wpmSlider = document.getElementById('morse-wpm');
+        const freqSlider = document.getElementById('morse-freq');
+        const wpmDisplay = document.getElementById('wpm-display');
+        const freqDisplay = document.getElementById('freq-display');
+        const morseLamp = document.getElementById('morse-lamp');
+        const morseLampCore = document.getElementById('morse-lamp-core');
+        const morseCurrentChar = document.getElementById('morse-current-char');
+
+        let audioCtx = null;
+        let isPlayingMorse = false;
+        let stopRequested = false;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function textToMorse(text) {
+            return text.toUpperCase().split('').map(char => {
+                if (char === ' ') return '/';
+                return morseDictionary[char] || '';
+            }).filter(Boolean).join(' ');
+        }
+
+        function morseToText(morse) {
+            return morse.trim().split(/\s+/).map(code => {
+                if (code === '/') return ' ';
+                return reverseMorseDictionary[code] || '';
+            }).join('');
+        }
+
+        plainInput.addEventListener('input', () => {
+            morseInput.value = textToMorse(plainInput.value);
+        });
+
+        morseInput.addEventListener('input', () => {
+            plainInput.value = morseToText(morseInput.value);
+        });
+
+        wpmSlider.addEventListener('input', () => {
+            wpmDisplay.textContent = wpmSlider.value + ' WPM';
+        });
+
+        freqSlider.addEventListener('input', () => {
+            freqDisplay.textContent = freqSlider.value + ' Hz';
+        });
+
+        document.querySelectorAll('.morse-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                plainInput.value = btn.dataset.text;
+                morseInput.value = textToMorse(btn.dataset.text);
+            });
+        });
+
+        document.getElementById('clear-morse-btn').addEventListener('click', () => {
+            stopRequested = true;
+            plainInput.value = '';
+            morseInput.value = '';
+            morseCurrentChar.textContent = 'Klaar om te zenden...';
+        });
+
+        document.getElementById('copy-morse-btn').addEventListener('click', () => {
+            morseInput.select();
+            document.execCommand('copy');
+            showToast('Morse-code gekopieerd naar klembord!');
+        });
+
+        function setLampState(on) {
+            if (on) {
+                morseLamp.classList.add('border-amber-400', 'shadow-[0_0_25px_rgba(251,191,36,0.6)]');
+                morseLampCore.classList.remove('bg-slate-800');
+                morseLampCore.classList.add('bg-amber-400');
+            } else {
+                morseLamp.classList.remove('border-amber-400', 'shadow-[0_0_25px_rgba(251,191,36,0.6)]');
+                morseLampCore.classList.remove('bg-amber-400');
+                morseLampCore.classList.add('bg-slate-800');
+            }
+        }
+
+        function playTone(durationMs, frequency) {
+            return new Promise(resolve => {
+                if (stopRequested) return resolve();
+                ensureAudioContext();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+                // Zachte attack/release voorkomt klikgeluiden
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.25, now + 0.008);
+                gain.gain.setValueAtTime(0.25, now + (durationMs / 1000) - 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + (durationMs / 1000));
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                setLampState(true);
+                osc.start();
+
+                setTimeout(() => {
+                    osc.stop();
+                    setLampState(false);
+                    resolve();
+                }, durationMs);
+            });
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        document.getElementById('play-morse-btn').addEventListener('click', async () => {
+            if (isPlayingMorse) return;
+            const morseStr = morseInput.value.trim();
+            if (!morseStr) return;
+
+            isPlayingMorse = true;
+            stopRequested = false;
+            ensureAudioContext();
+
+            const wpm = parseInt(wpmSlider.value, 10);
+            const freq = parseInt(freqSlider.value, 10);
+            // Standaard PARIS timing: dit = 1200 / WPM ms
+            const dit = 1200 / wpm;
+            const dah = dit * 3;
+
+            const tokens = morseStr.split(' ');
+
+            for (let i = 0; i < tokens.length; i++) {
+                if (stopRequested) break;
+                const token = tokens[i];
+
+                if (token === '/') {
+                    morseCurrentChar.textContent = 'Woordspatie...';
+                    await sleep(dit * 4);
+                    continue;
+                }
+
+                const decodedChar = reverseMorseDictionary[token] || '?';
+                morseCurrentChar.textContent = `Zendt: "${decodedChar}" (${token})`;
+
+                for (let j = 0; j < token.length; j++) {
+                    if (stopRequested) break;
+                    const symbol = token[j];
+                    if (symbol === '.') {
+                        await playTone(dit, freq);
+                    } else if (symbol === '-') {
+                        await playTone(dah, freq);
+                    }
+                    if (j < token.length - 1) {
+                        await sleep(dit); // pauze tussen tekens binnen 1 letter
+                    }
+                }
+                await sleep(dit * 3); // pauze tussen letters
+            }
+
+            setLampState(false);
+            isPlayingMorse = false;
+            morseCurrentChar.textContent = stopRequested ? 'Uitzending gestopt.' : 'Bericht verzonden (K).';
+        });
+
+        document.getElementById('stop-morse-btn').addEventListener('click', () => {
+            stopRequested = true;
+            setLampState(false);
+        });
+
+        // Handmatige CW Seinsleutel (Straight Key)
+        const cwKeyBtn = document.getElementById('cw-key-btn');
+        let manualOsc = null;
+        let manualGain = null;
+
+        function startManualKey(e) {
+            e.preventDefault();
+            if (manualOsc) return;
+            ensureAudioContext();
+            const freq = parseInt(freqSlider.value, 10);
+
+            manualOsc = audioCtx.createOscillator();
+            manualGain = audioCtx.createGain();
+            manualOsc.type = 'sine';
+            manualOsc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            manualGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            manualGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.01);
+
+            manualOsc.connect(manualGain);
+            manualGain.connect(audioCtx.destination);
+            manualOsc.start();
+
+            setLampState(true);
+            morseCurrentChar.textContent = 'Handmatige sleutel actief...';
+        }
+
+        function stopManualKey() {
+            if (!manualOsc) return;
+            const now = audioCtx.currentTime;
+            manualGain.gain.setValueAtTime(0.25, now);
+            manualGain.gain.exponentialRampToValueAtTime(0.001, now + 0.01);
+            const oscToStop = manualOsc;
+            setTimeout(() => {
+                try { oscToStop.stop(); } catch (err) {}
+            }, 15);
+
+            manualOsc = null;
+            manualGain = null;
+            setLampState(false);
+            morseCurrentChar.textContent = 'Klaar om te zenden...';
+        }
+
+        cwKeyBtn.addEventListener('mousedown', startManualKey);
+        window.addEventListener('mouseup', stopManualKey);
+        cwKeyBtn.addEventListener('touchstart', startManualKey, { passive: false });
+        window.addEventListener('touchend', stopManualKey);
+
+        // ==========================================
+        // 6. Q-CODES, NAVO ALFABET & ZOEKFUNCTIE
+        // ==========================================
+        const panelQcodes = document.getElementById('panel-qcodes');
+        const panelPhonetic = document.getElementById('panel-phonetic');
+        const panelCallsigns = document.getElementById('panel-callsigns');
+        const searchInput = document.getElementById('reference-search');
+
+        let activeTab = 'qcodes';
+
+        function renderQCodes(query = '') {
+            const q = query.toLowerCase();
+            const filtered = qCodesData.filter(item =>
+                item.code.toLowerCase().includes(q) ||
+                item.meaning.toLowerCase().includes(q) ||
+                item.example.toLowerCase().includes(q)
+            );
+
+            panelQcodes.innerHTML = filtered.map(item => `
+                <div class="bg-shack-900 border border-slate-800 rounded-xl p-5 hover:border-sky-500/40 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-xl font-bold text-amber-400">${item.code}</span>
+                        <span class="text-[11px] font-mono text-slate-500">Q-CODE</span>
+                    </div>
+                    <div class="text-sm font-medium text-white mb-2">${item.meaning}</div>
+                    <div class="text-xs font-mono text-slate-400 bg-shack-950 px-3 py-2 rounded-lg border border-slate-800/80">
+                        "${item.example}"
+                    </div>
+                </div>
+            `).join('') || '<div class="col-span-full text-center py-8 text-slate-400 font-mono text-sm">Geen Q-codes gevonden voor deze zoekopdracht.</div>';
+        }
+
+        function renderPhonetic(query = '') {
+            const q = query.toLowerCase();
+            const filtered = natoAlphabet.filter(item =>
+                item.letter.toLowerCase().includes(q) ||
+                item.word.toLowerCase().includes(q)
+            );
+
+            panelPhonetic.innerHTML = filtered.map(item => `
+                <div class="bg-shack-900 border border-slate-800 rounded-xl p-4 text-center hover:border-amber-500/40 transition-all">
+                    <div class="font-mono text-2xl font-bold text-sky-400">${item.letter}</div>
+                    <div class="font-mono text-sm text-white mt-1">${item.word}</div>
+                </div>
+            `).join('') || '<div class="col-span-full text-center py-8 text-slate-400 font-mono text-sm">Geen resultaten gevonden.</div>';
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.q-tab-btn').forEach(btn => {
+                btn.className = 'q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+            });
+
+            panelQcodes.classList.add('hidden');
+            panelPhonetic.classList.add('hidden');
+            panelPhonetic.classList.remove('grid');
+            panelCallsigns.classList.add('hidden');
+
+            if (tab === 'qcodes') {
+                document.getElementById('tab-qcodes').className = 'q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-sky-500 text-shack-950 transition-all';
+                panelQcodes.classList.remove('hidden');
+                searchInput.classList.remove('hidden');
+            } else if (tab === 'phonetic') {
+                document.getElementById('tab-phonetic').className = 'q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-sky-500 text-shack-950 transition-all';
+                panelPhonetic.classList.remove('hidden');
+                panelPhonetic.classList.add('grid');
+                searchInput.classList.remove('hidden');
+            } else if (tab === 'callsigns') {
+                document.getElementById('tab-callsigns').className = 'q-tab-btn px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-sky-500 text-shack-950 transition-all';
+                panelCallsigns.classList.remove('hidden');
+                searchInput.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('tab-qcodes').addEventListener('click', () => switchTab('qcodes'));
+        document.getElementById('tab-phonetic').addEventListener('click', () => switchTab('phonetic'));
+        document.getElementById('tab-callsigns').addEventListener('click', () => switchTab('callsigns'));
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            renderQCodes(val);
+            renderPhonetic(val);
+        });
+
+        renderQCodes();
+        renderPhonetic();
+
+        // ==========================================
+        // 7. TOAST HELPER
+        // ==========================================
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
